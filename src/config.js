@@ -4,6 +4,8 @@ const dotenv = require('dotenv');
 // Nạp cấu hình từ .env
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
+const dataDir = process.env.SUZII_DATA_DIR || path.join(__dirname, '../storage');
+
 const config = {
   token: process.env.DISCORD_TOKEN || '',
   clientId: process.env.CLIENT_ID || '',
@@ -20,10 +22,10 @@ const config = {
 
   // Đường dẫn thư mục lưu trữ
   paths: {
-    rawDocs: path.join(__dirname, '../storage/raw_docs'),
+    rawDocs: path.join(dataDir, 'raw_docs'),
     fonts: path.join(__dirname, '../storage/fonts'),
     temp: path.join(__dirname, '../storage/temp'),
-    logFile: path.join(__dirname, '../storage/download_logs.jsonl')
+    logFile: path.join(dataDir, 'download_logs.jsonl')
   }
 };
 
