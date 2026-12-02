@@ -4,7 +4,7 @@ const dotenv = require('dotenv');
 // Nạp cấu hình từ .env
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
-const dataDir = process.env.SUZII_DATA_DIR || path.join(__dirname, '../storage');
+const dataDir = path.join(__dirname, '../storage');
 
 const config = {
   token: process.env.DISCORD_TOKEN || '',

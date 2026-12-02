@@ -29,77 +29,28 @@ Hệ thống Bot Discord tự động **quản lý, ghi log chi tiết lượt t
 
 ---
 
-## 🚀 Hướng dẫn cài đặt & Chạy Bot
+## Chạy Suzii trên Windows
 
-### Bước 1: Tạo Bot trên Discord Developer Portal
-1. Truy cập [Discord Developer Portal](https://discord.com/developers/applications) và đăng nhập.
-2. Bấm **New Application** -> Đặt tên (ví dụ: `Niên Du Gatekeeper`) -> Bấm **Create**.
-3. Vào tab **Bot** (cột bên trái):
-   - Bấm **Reset Token** -> Copy mã Token này (đây là `DISCORD_TOKEN`).
-   - Cuộn xuống mục **Privileged Gateway Intents**:
-     - Bật tích xanh cho cả 3 mục: `Presence Intent`, `Server Members Intent`, `Message Content Intent`.
-     - Bấm **Save Changes**.
-4. Vào tab **General Information**:
-   - Copy **Application ID** (đây là `CLIENT_ID`).
-5. Vào tab **Installation** (hoặc **OAuth2 -> URL Generator**):
-   - Chọn Scopes: `bot`, `applications.commands`.
-   - Chọn Bot Permissions: `Send Messages`, `Embed Links`, `Attach Files`, `Read Message History`, `Use Slash Commands`.
-   - Copy link vừa tạo, mở trong trình duyệt và chọn Server của bạn để mời Bot vào.
+1. Cài Node.js 24 LTS kèm npm. Mở PowerShell mới trong thư mục dự án và chạy:
 
----
+   ```powershell
+   cd D:\MyProjects\Discord_Notify_Bot
+   npm.cmd ci
+   if (!(Test-Path .env)) { Copy-Item .env.example .env }
+   notepad .env
+   ```
 
-### Bước 2: Cấu hình file `.env`
-Mở file `.env` trong thư mục dự án và điền thông tin:
+2. Điền thông tin của ứng dụng Suzii hiện có rồi lưu file:
 
-```env
-DISCORD_TOKEN=Mã_token_ở_bước_1
-CLIENT_ID=Application_ID_ở_bước_1
-GUILD_ID=ID_Server_Discord_của_bạn
-LOG_CHANNEL_ID=ID_Kênh_Admin_để_nhận_thông_báo_tải
+   - `DISCORD_TOKEN` là token của bot. Dùng token đang có hoặc tạo lại trong **Discord Developer Portal → Suzii → Bot** nếu đã mất.
+   - `CLIENT_ID` là **Application ID** ở **General Information** của Suzii.
+   - `GUILD_ID` là ID server. Bật **Developer Mode** trong cài đặt Discord, bấm chuột phải vào server và chọn **Copy Server ID**.
+   - `LOG_CHANNEL_ID` là ID kênh nhận nhật ký tải. Để trống nếu chưa dùng.
 
-# (Tùy chọn) Chống nick clone:
-MIN_ACCOUNT_AGE_DAYS=7
-MIN_JOIN_DAYS=1
-REQUIRED_ROLE_ID=
-```
+3. Chạy `npm.cmd start`. Khi cửa sổ báo **BOT ĐÃ ONLINE THÀNH CÔNG**, chờ đồng bộ lệnh rồi dùng tài khoản quản trị gõ `/list-docs` trong Discord.
+4. Giữ PowerShell mở, máy có mạng và đang thức khi cần dùng bot. Bấm **Ctrl+C** để dừng. Lần sau mở PowerShell trong thư mục dự án và chạy lại `npm.cmd start`.
 
-> 💡 **Cách lấy ID Server và ID Kênh trên Discord:**
-> - Mở Discord -> Cài đặt người dùng (User Settings) -> Nâng cao (Advanced) -> Bật **Chế độ nhà phát triển (Developer Mode)**.
-> - Sau khi bật, bạn chỉ cần chuột phải vào Server hoặc Kênh để chọn **Sao chép ID (Copy ID)**.
-
----
-
-### Bước 3: Thêm tài liệu PDF vào kho lưu trữ
-Copy các file tài liệu PDF gốc của bạn vào thư mục:
-```text
-storage/raw_docs/
-```
-*(Hiện tại đã có sẵn 1 file mẫu: `Tai_Lieu_Mau_Noi_Vien.pdf`)*
-
----
-
-### Bước 4: Kiểm thử dập Watermark độc lập (Không cần kết nối Discord)
-Chạy lệnh sau trong Terminal để xem thử tính năng dập Watermark động hoạt động ra sao:
-```bash
-npm run test:watermark
-```
-File PDF kết quả sau khi đóng dấu sẽ nằm tại:
-`storage/temp/test_watermarked_sample.pdf`
-
----
-
-### Bước 5: Khởi động Bot
-Chạy lệnh:
-```bash
-npm start
-```
-Khi bot online, bạn sẽ thấy thông báo:
-```text
-🤖 BOT ĐÃ ONLINE THÀNH CÔNG: Niên Du Gatekeeper#0000
-✅ Đã đăng ký thành công các lệnh: /publish-doc, /list-docs
-```
-
----
+Đặt PDF vào `storage/raw_docs/` hoặc tải lên qua `/publish-doc`. Nhật ký tải được lưu ở `storage/download_logs.jsonl`. Giữ token trong file `.env` trên máy.
 
 ## 📖 Hướng dẫn sử dụng các lệnh trên Discord
 
